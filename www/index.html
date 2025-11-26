@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <!-- 限制页面能加载的资源来源,防止 XSS 攻击(跨站脚本攻击) -->
+        <meta http-equiv="Content-Security-Policy"
+            content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+        <!-- 禁止手机浏览器自动把页面中的数字识别为电话号码 -->
+        <meta name="format-detection" content="telephone=no">
+        <!-- 禁止部分微软设备点击页面元素时出现的边框高亮 -->
+        <meta name="msapplication-tap-highlight" content="no">
+        <!-- 移动端视口适配(决定 App 适配手机屏幕) -->
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <!-- 深色模式 -->
+        <meta name="color-scheme" content="light dark">
+
+        <link rel="stylesheet" href="css/index.css">
+
+        <title>Tongji Website Navigation</title>
+    </head>
+    <body>
+        <div class="header">
+            <div>
+                <img src="img/tongji_logo.png" alt="Tongji University Logo" class="inline-header header-logo">
+                <h3 class="inline-header">同济大学网站导航系统</h3>
+            </div>
+            <div class="subtitle">
+                <h4>Tongji University Website Navigation System</h4>
+            </div>
+        </div>
+        <hr>
+        <div class="content">
+        </div>
+            <div class="web-url-displayer">
+                <ul class="web-list">
+                    <li class="web-url"><a href="https://1.tongji.edu.cn/locallogin">同济大学1系统</a></li>
+                    <li class="web-url"><a href="https://canvas.tongji.edu.cn/login">同济canvas系统</a></li>
+                    <li class="web-url"><a href="https://mail.tongji.edu.cn/">同济邮箱</a></li>
+                    <li class="web-url"><a
+                            href="https://zzfw.tongji.edu.cn/wec-self-print-app-console/mobile.html#/mobile/orderDetail?id=1798312171055091713">专业排名查询系统</a>
+                    </li>
+                    <li class="web-url"><a href="https://cxcy.tongji.edu.cn/">SITP项目管理系统</a></li>
+                    <li class="web-url"><a href="https://all4u.tongji.edu.cn/tj-portal/page/mobile">同济大学移动门户</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                </ul>
+                <div class="input-group">
+                    <input type="text" id="site-name" placeholder="网站名称" required>
+                    <input type="url" id="site-url" placeholder="网址" required>
+                    <button class="add-url">添加网址</button>
+                </div>
+            </div>
+        <hr>
+        <div class="footer">
+            <p>&copy; 同济大学网站导航系统. All rights reserved.</p>
+        </div>
+        <script src="js/index.js"></script>
+    </body>
+</html>
