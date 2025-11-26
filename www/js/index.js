@@ -1,8 +1,14 @@
 document.addEventListener('deviceready', onDeviceReady, false);
 
+// For browser testing, also bind on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+    if (!window.cordova) {
+        onDeviceReady();
+    }
+});
+
 function onDeviceReady() {
-    console.log('Running cordova-' + cordova.platformId + '@' + cordova.version);
-    document.getElementById('deviceready').classList.add('ready');
+    // document.getElementById('deviceready').classList.add('ready'); // Removed as element doesn't exist
 
     // Load saved URLs
     loadUrls();
@@ -12,7 +18,6 @@ function onDeviceReady() {
 }
 
 function loadUrls() {
-    console.log('Loading saved URLs');
     const urls = JSON.parse(localStorage.getItem('tongjiUrls')) || [];
     const webList = document.querySelector('.web-list');
 
@@ -50,12 +55,6 @@ function addUrl() {
         return;
     }
 
-    // Validate URL
-    if (!url.startsWith('http://') && !url.startsWith('https://')) {
-        alert('网址必须以http://或https://开头');
-        return;
-    }
-
     addUrlToList(name, url);
 
     // Save to localStorage
@@ -69,7 +68,6 @@ function addUrl() {
 }
 
 function addUrlToList(name, url) {
-    console.log(`Adding URL to list: ${name} - ${url}`);
     const webList = document.querySelector('.web-list');
     const li = document.createElement('li');
     li.className = 'web-url';
