@@ -58,4 +58,4 @@ cordova run browser
 
 ## App快照
 
-![alt text](image.png)
+![alt text](image/image.png)
