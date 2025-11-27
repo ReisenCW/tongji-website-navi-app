@@ -1,6 +1,7 @@
+// deviceready:Cordova事件, 当 原生容器、WebView、Cordova 插件 (如相机、定位) 全部初始化完成后，才会触发
 document.addEventListener('deviceready', onDeviceReady, false);
 
-// For browser testing, also bind on DOM ready
+// 开发调试用, 方便在电脑浏览器(如 Chrome)中直接测试(cordova run browser)
 document.addEventListener('DOMContentLoaded', function() {
     if (!window.cordova) {
         onDeviceReady();
@@ -8,24 +9,40 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function onDeviceReady() {
-    // document.getElementById('deviceready').classList.add('ready'); // Removed as element doesn't exist
-
-    // Load saved URLs
+    // 加载已保存的网址
     loadUrls();
 
-    // Add event listener for add URL button
-    document.querySelector('.add-url').addEventListener('click', addUrl);
+    // 为添加网址button添加事件监听器
+    document.querySelector('.add-url-button').addEventListener('click', addUrl);
+
+    // 为删除按钮添加事件监听器（事件委托）
+    document.querySelector('.web-list').addEventListener('click', function(e) {
+        if (e.target.classList.contains('delete-btn')) {
+            const li = e.target.parentElement;
+            const a = li.querySelector('a');
+            const url = a.href;
+            const name = a.textContent;
+
+            // 从localStorage移除
+            const urls = JSON.parse(localStorage.getItem('tongjiUrls')) || [];
+            const index = urls.findIndex(u => u.name === name && u.url === url);
+            if (index > -1) {
+                urls.splice(index, 1);
+                localStorage.setItem('tongjiUrls', JSON.stringify(urls));
+            }
+
+            // 从DOM移除
+            li.remove();
+        }
+    });
 }
 
 function loadUrls() {
-    const urls = JSON.parse(localStorage.getItem('tongjiUrls')) || [];
     const webList = document.querySelector('.web-list');
 
-    // Clear existing list except initial ones
-    const initialItems = Array.from(webList.children);
     webList.innerHTML = '';
 
-    // Add initial URLs
+    // 默认urls
     const initialUrls = [
         { name: '同济大学1系统', url: 'https://1.tongji.edu.cn/locallogin' },
         { name: '同济canvas系统', url: 'https://canvas.tongji.edu.cn/login' },
@@ -37,16 +54,18 @@ function loadUrls() {
     ];
 
     initialUrls.forEach(url => {
-        addUrlToList(url.name, url.url);
+        addUrlToList(url.name, url.url, false);
     });
 
-    // Add saved URLs
+    // 保存的urls
+    const urls = JSON.parse(localStorage.getItem('tongjiUrls')) || [];
     urls.forEach(url => {
-        addUrlToList(url.name, url.url);
+        addUrlToList(url.name, url.url, true);
     });
 }
 
 function addUrl() {
+    // 获取输入值(网站名+url)
     const name = document.getElementById('site-name').value.trim();
     const url = document.getElementById('site-url').value.trim();
 
@@ -55,22 +74,24 @@ function addUrl() {
         return;
     }
 
-    addUrlToList(name, url);
+    // 添加到url列表
+    addUrlToList(name, url, true);
 
-    // Save to localStorage
+    // 保存到localStorage
     const urls = JSON.parse(localStorage.getItem('tongjiUrls')) || [];
     urls.push({ name, url });
     localStorage.setItem('tongjiUrls', JSON.stringify(urls));
 
-    // Clear inputs
+    // 清空输入框
     document.getElementById('site-name').value = '';
     document.getElementById('site-url').value = '';
 }
 
-function addUrlToList(name, url) {
+// 添加url到列表
+function addUrlToList(name, url, isDeletable = false) {
     const webList = document.querySelector('.web-list');
     const li = document.createElement('li');
     li.className = 'web-url';
-    li.innerHTML = `<a href="${url}" target="_blank">${name}</a>`;
+    li.innerHTML = `<a href="${url}" target="_blank">${name}</a>${isDeletable ? '<button class="delete-btn">删除</button>' : ''}`;
     webList.appendChild(li);
 }
