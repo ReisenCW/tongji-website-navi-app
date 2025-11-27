@@ -35,6 +35,9 @@ function onDeviceReady() {
             li.remove();
         }
     });
+
+    // 为搜索框添加事件监听器
+    document.getElementById('search-box').addEventListener('input', filterUrls);
 }
 
 function loadUrls() {
@@ -94,4 +97,19 @@ function addUrlToList(name, url, isDeletable = false) {
     li.className = 'web-url';
     li.innerHTML = `<a href="${url}" target="_blank">${name}</a>${isDeletable ? '<button class="delete-btn">删除</button>' : ''}`;
     webList.appendChild(li);
+}
+
+// 过滤网址
+function filterUrls() {
+    const query = document.getElementById('search-box').value.toLowerCase();
+    const lis = document.querySelectorAll('.web-url');
+    lis.forEach(li => {
+        const a = li.querySelector('a');
+        const text = a ? a.textContent.toLowerCase() : '';
+        if (text.includes(query)) {
+            li.style.display = '';
+        } else {
+            li.style.display = 'none';
+        }
+    });
 }

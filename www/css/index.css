@@ -41,8 +41,36 @@ body {
     padding: 20px;
 }
 
-.web-url-displayer {
+.content {
     max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-input {
+    margin-bottom: 20px;
+}
+
+.search-input input {
+    width: 95%;
+    /* 居中 */
+    display: block;
+    margin: 0 auto;
+    
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.search-input input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.web-url-displayer {
     margin: auto;
     background-color: white;
     padding: 20px;
