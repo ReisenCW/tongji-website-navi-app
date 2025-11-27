@@ -13,10 +13,10 @@ body {
 .header {
     background-color: white;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    font-size: 24px;
+    font-size: 16px;
     font-weight: bold;
     margin-bottom: 10px;
-    padding: 20px;
+    padding: 10px;
     text-align: center;
 }
 
@@ -27,14 +27,14 @@ body {
 }
 
 .header-logo {
-    height: 30px;
-    width: 30px;
+    height: 25px;
+    width: 25px;
 }
 
 .subtitle {
     color: #666666;
-    font-size: 18px;
-    margin-bottom: 15px;
+    font-size: 8px;
+    margin-bottom: 10px;
     text-align: center;
 }
 
@@ -61,7 +61,7 @@ body {
     border-radius: 4px;
     box-sizing: border-box;
     display: block;
-    font-size: 16px;
+    font-size: 12px;
     margin: 0 auto;
     min-width: 0;
     padding: 10px;
@@ -100,7 +100,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
-    font-size: 16px;
+    font-size: 12px;
     min-width: 0;
     padding: 10px;
 }
@@ -140,7 +140,7 @@ body {
     border-radius: 4px;
     color: white;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 12px;
     margin-left: 10px;
     padding: 5px 10px;
 }
@@ -161,9 +161,9 @@ body {
     border-radius: 6px;
     color: white;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 8px;
     font-weight: bold;
-    padding: 12px 20px;
+    padding: 10px;
     transform: translateY(0);
     transition: background-color 0.3s, transform 0.2s;
 }
@@ -177,13 +177,3 @@ body {
     background-color: #1e7e34;
     transform: translateY(0);
 }
-
-.footer {
-    background-color: white;
-    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-    color: #666;
-    font-size: 14px;
-    padding: 10px;
-    text-align: center;
-}
-
