@@ -21,11 +21,30 @@ function onDeviceReady() {
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
 
-    // 加载保存的主题
+    // 检测系统主题偏好
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    // 加载保存的主题，如果没有保存，则根据系统偏好设置
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        body.classList.add('dark');
-        themeToggle.checked = true;
+    if (savedTheme) {
+        if (savedTheme === 'dark') {
+            body.classList.add('dark');
+            themeToggle.checked = true;
+        } else {
+            body.classList.remove('dark');
+            themeToggle.checked = false;
+        }
+    } else {
+        // 没有保存的主题，根据系统偏好设置
+        if (prefersDark) {
+            body.classList.add('dark');
+            themeToggle.checked = true;
+            localStorage.setItem('theme', 'dark');
+        } else {
+            body.classList.remove('dark');
+            themeToggle.checked = false;
+            localStorage.setItem('theme', 'light');
+        }
     }
 
     themeToggle.addEventListener('change', function() {
