@@ -64,7 +64,6 @@ body {
     color: #666;
 }
 
-/* Switch toggle */
 .switch {
     position: relative;
     display: inline-block;
@@ -144,7 +143,6 @@ body.dark .settings-item {
     border-bottom-color: #333;
 }
 
-/* Additional dark theme refinements */
 body.dark .back-button {
     color: #007bff;
 }

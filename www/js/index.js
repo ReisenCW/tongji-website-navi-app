@@ -395,14 +395,6 @@ function loadSchedules() {
         `;
         scheduleList.appendChild(scheduleItem);
     });
-
-    // 为删除按钮添加事件监听器
-    document.querySelectorAll('.delete-schedule-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const index = parseInt(this.getAttribute('data-index'));
-            deleteSchedule(index);
-        });
-    });
 }
 
 // 保存日程
