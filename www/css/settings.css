@@ -1,0 +1,145 @@
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.settings-header {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #007bff;
+    margin-right: 10px;
+}
+
+.settings-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.main-container {
+    padding: 20px;
+}
+
+.settings-list {
+    list-style-type: none;
+    padding: 0;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+.item-label {
+    font-size: 16px;
+}
+
+.item-value {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Switch toggle */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #007bff;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Clear button */
+.clear-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.clear-button:hover {
+    background-color: #c82333;
+}
+
+/* Dark theme */
+body.dark {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark .settings-header {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+
+body.dark .settings-list {
+    background-color: #1e1e1e;
+}
+
+body.dark .settings-item {
+    border-bottom-color: #333;
+}

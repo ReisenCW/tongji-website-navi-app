@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <!-- 指明使用utf8编码, 防止乱码 -->
         <meta charset="utf-8">
         <!-- 限制页面能加载的资源来源,防止 XSS 攻击(跨站脚本攻击) -->
         <meta http-equiv="Content-Security-Policy"
@@ -13,46 +14,169 @@
         <meta name="viewport" content="initial-scale=1, maximum-scale=1, width=device-width, user-scalable=no, viewport-fit=cover">
         <!-- 深色模式 -->
         <meta name="color-scheme" content="light dark">
-
+        <!-- 导入css样式文件 -->
         <link rel="stylesheet" href="css/index.css">
-
+        <link rel="stylesheet" href="css/settings.css">
+        <link rel="stylesheet" href="css/buttons.css">
+        <!-- 标题 -->
         <title>Tongji Website Navigation</title>
     </head>
     <body>
-        <div class="header">
-            <div>
-                <img src="img/tongji_logo.png" alt="Tongji University Logo" class="inline-header header-logo">
-                <h3 class="inline-header">同济大学网站导航系统</h3>
+        <!-- <button class="test-plugins">test plugins</button> -->
+        <div class="page-container">
+            <div id="main-page" class="page active">
+                <div class="header">
+                    <div>
+                        <img src="img/tongji_logo.png" alt="Tongji University Logo" class="inline-header header-logo">
+                        <h3 class="inline-header">同济大学网站导航系统</h3>
+                    </div>
+                    <div class="subtitle">
+                        <h4>Tongji University Website Navigation System</h4>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="search-input">
+                        <input type="text" id="search-box" placeholder="搜索网址...">
+                    </div>
+                    <div class="web-url-displayer">
+                        <ul class="web-list">
+                            <li class="web-url"><a href="https://1.tongji.edu.cn/locallogin">同济大学1系统</a></li>
+                            <li class="web-url"><a href="https://canvas.tongji.edu.cn/login">同济canvas系统</a></li>
+                            <li class="web-url"><a href="https://mail.tongji.edu.cn/">同济邮箱</a></li>
+                            <li class="web-url"><a
+                                    href="https://zzfw.tongji.edu.cn/wec-self-print-app-console/mobile.html#/mobile/orderDetail?id=1798312171055091713">专业排名查询系统</a>
+                            </li>
+                            <li class="web-url"><a href="https://cxcy.tongji.edu.cn/">SITP项目管理系统</a></li>
+                            <li class="web-url"><a href="https://all4u.tongji.edu.cn/tj-portal/page/mobile">同济大学移动门户</a></li>
+                            <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
+                        </ul>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="site-name" placeholder="网站名称" required>
+                        <input type="url" id="site-url" placeholder="网址" required>
+                    </div>
+                    <div class="add-url">
+                        <button class="add-url-button">添加网址</button>
+                    </div>
+                </div>
             </div>
-            <div class="subtitle">
-                <h4>Tongji University Website Navigation System</h4>
+            <div id="settings-page" class="page">
+                <div class="settings-header">
+                    <button class="back-button">
+                        ← 返回
+                    </button>
+                    <h3 class="settings-title">设置</h3>
+                </div>
+                <div class="main-container">
+                    <ul class="settings-list">
+                        <li class="settings-item">
+                            <span class="item-label">深色模式</span>
+                            <label class="switch">
+                                <input type="checkbox" id="theme-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </li>
+                        <li class="settings-item">
+                            <span class="item-label">清除所有自定义网址</span>
+                            <button class="clear-button">清除</button>
+                        </li>
+                        <li class="settings-item">
+                            <span class="item-label">关于</span>
+                            <span class="item-value">版本 1.0.0</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
-        <div class="content">
-            <div class="search-input">
-                <input type="text" id="search-box" placeholder="搜索网址...">
-            </div>
-            <div class="web-url-displayer">
-                <ul class="web-list">
-                    <li class="web-url"><a href="https://1.tongji.edu.cn/locallogin">同济大学1系统</a></li>
-                    <li class="web-url"><a href="https://canvas.tongji.edu.cn/login">同济canvas系统</a></li>
-                    <li class="web-url"><a href="https://mail.tongji.edu.cn/">同济邮箱</a></li>
-                    <li class="web-url"><a
-                            href="https://zzfw.tongji.edu.cn/wec-self-print-app-console/mobile.html#/mobile/orderDetail?id=1798312171055091713">专业排名查询系统</a>
-                    </li>
-                    <li class="web-url"><a href="https://cxcy.tongji.edu.cn/">SITP项目管理系统</a></li>
-                    <li class="web-url"><a href="https://all4u.tongji.edu.cn/tj-portal/page/mobile">同济大学移动门户</a></li>
-                    <li class="web-url"><a href="http://goudian.tongji.edu.cn/">宿舍购电系统</a></li>
-                </ul>
-            </div>
-            <div class="input-group">
-                <input type="text" id="site-name" placeholder="网站名称" required>
-                <input type="url" id="site-url" placeholder="网址" required>
-            </div>
-            <div class="add-url">
-                <button class="add-url-button">添加网址</button>
+        <div>
+            <button class="settings-button">
+                <img class="settings-icon" src="img/settings-icon.png" alt="Settings">
+            </button>
+            <button class="schedule-button">
+                <img class="schedule-icon" src="img/schedule-icon.png" alt="Schedule">
+            </button>
+        </div>
+        <!-- 日程面板 -->
+        <div class="schedule-panel" id="schedule-panel">
+            <div class="schedule-content">
+                <button class="close-schedule" id="close-schedule">×</button>
+                <h3>日程管理</h3>
+                <div class="schedule-list" id="schedule-list">
+                    <!-- 日程列表将在这里动态生成 -->
+                </div>
+                <button class="add-schedule-btn" id="add-schedule-btn">添加日程</button>
             </div>
         </div>
+
+        <!-- 添加日程表单 -->
+        <div class="add-schedule-panel" id="add-schedule-panel">
+            <div class="add-schedule-content">
+                <button class="close-add-schedule" id="close-add-schedule">×</button>
+                <h3>添加日程</h3>
+                <form id="schedule-form">
+                    <div class="form-group">
+                        <label for="schedule-name">日程名称：</label>
+                        <input type="text" id="schedule-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="start-time">开始时间：</label>
+                        <input type="datetime-local" id="start-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-time">结束时间：</label>
+                        <input type="datetime-local" id="end-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="timezone">时区：</label>
+                        <div class="custom-select" id="timezone-container">
+                            <div class="select-selected" id="timezone-selected">北京 (UTC+8)</div>
+                            <div class="select-items select-hide" id="timezone-items">
+                                <div data-value="Asia/Beijing">北京 (UTC+8)</div>
+                                <div data-value="America/New_York">纽约 (UTC-5)</div>
+                                <div data-value="Europe/London">伦敦 (UTC+0)</div>
+                                <div data-value="America/Los_Angeles">洛杉矶 (UTC-8)</div>
+                                <div data-value="Europe/Paris">巴黎 (UTC+1)</div>
+                                <div data-value="Asia/Tokyo">东京 (UTC+9)</div>
+                                <div data-value="Europe/Moscow">莫斯科 (UTC+3)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-website">关联网站：</label>
+                        <div class="custom-select" id="schedule-website-container">
+                            <div class="select-selected" id="schedule-website-selected">无</div>
+                            <div class="select-items select-hide" id="schedule-website-items">
+                                <div data-value="">无</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reminder-enabled">
+                            <input type="checkbox" id="reminder-enabled" checked>
+                            启用提醒
+                        </label>
+                    </div>
+                    <div class="form-group" id="reminder-details">
+                        <div>
+                            <label for="reminder-minutes">提前提醒（分钟）：</label>
+                            <input type="number" id="reminder-minutes" value="5" min="0">
+                        </div>
+                        <div>
+                            <label for="reminder-sound">
+                                <input type="checkbox" id="reminder-sound" checked>
+                                响铃
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="schedule-notes">备注：</label>
+                        <textarea id="schedule-notes" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="submit-schedule">保存日程</button>
+                </form>
+            </div>
+        </div>
+        <script src="cordova.js"></script>
         <script src="js/index.js"></script>
     </body>
 </html>

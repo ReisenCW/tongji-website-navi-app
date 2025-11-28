@@ -8,6 +8,32 @@ body {
     margin: 0;
     overflow: hidden;
     padding: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.page-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.page.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
 }
 
 .header {
@@ -83,6 +109,7 @@ body {
     overflow-y: auto;
     padding: 10px;
     width: 90%;
+    max-height: 500px;
 }
 
 .input-group {
@@ -134,46 +161,69 @@ body {
     background-color: #004080;
 }
 
-.delete-btn {
-    background-color: #dc3545;
-    border: none;
+#schedule-website {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.custom-select {
+    position: relative;
+    font-family: Arial, sans-serif;
+}
+
+.select-selected {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
     border-radius: 4px;
-    color: white;
+    padding: 8px 16px 8px 8px;
     cursor: pointer;
-    font-size: 12px;
-    margin-left: 10px;
-    padding: 5px 10px;
+    user-select: none;
 }
 
-.delete-btn:hover {
-    background-color: #c82333;
+.select-selected:after {
+    position: absolute;
+    content: "";
+    top: 14px;
+    right: 10px;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-color: #000 transparent transparent transparent;
 }
 
-.add-url {
-    display: flex;
-    justify-content: center;
-    margin-top: 15px;
+.select-selected.select-arrow-active:after {
+    border-color: transparent transparent #000 transparent;
+    top: 7px;
 }
 
-.add-url-button {
-    background-color: #28a745;
-    border: none;
-    border-radius: 6px;
-    color: white;
+.select-items {
+    position: absolute;
+    background-color: #f9f9f9;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.select-hide {
+    display: none;
+}
+
+.select-items div {
+    padding: 8px 16px;
     cursor: pointer;
-    font-size: 8px;
-    font-weight: bold;
-    padding: 10px;
-    transform: translateY(0);
-    transition: background-color 0.3s, transform 0.2s;
+    user-select: none;
 }
 
-.add-url-button:hover {
-    background-color: #34ce57;
-    transform: translateY(-2px);
+.select-items div:hover, .same-as-selected {
+    background-color: #007bff;
+    color: white;
 }
 
-.add-url-button:active {
-    background-color: #1e7e34;
-    transform: translateY(0);
-}
+
+
