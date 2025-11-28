@@ -6,15 +6,21 @@ document.addEventListener('DOMContentLoaded', function() {
     // 页面加载动画
     document.body.style.opacity = '1';
     
-    // 总是初始化应用
-    initializeApp();
-    
     if (!window.cordova) {
         onDeviceReady();
     }
 });
 
 function initializeApp() {
+    // 获取通知权限
+    requestNotificationPermission();
+
+    // 创建通知频道
+    createNotificationChannel();
+
+    // 重新调度所有未来的日程提醒
+    rescheduleAllReminders();
+
     // 加载已保存的网址
     loadUrls();
 
@@ -142,11 +148,9 @@ function initializeApp() {
             if (this.checked) {
                 body.classList.add('dark');
                 localStorage.setItem('theme', 'dark');
-                addLog('切换到深色模式');
             } else {
                 body.classList.remove('dark');
                 localStorage.setItem('theme', 'light');
-                addLog('切换到浅色模式');
             }
         });
     }
@@ -160,7 +164,6 @@ function initializeApp() {
                 alert('已清除所有自定义网址。');
                 // 重新加载网址列表
                 loadUrls();
-                addLog('清除所有自定义网址');
             }
         });
     }
@@ -186,7 +189,6 @@ function initializeApp() {
             if (index > -1) {
                 urls.splice(index, 1);
                 localStorage.setItem('tongjiUrls', JSON.stringify(urls));
-                addLog(`删除网址: ${name}`);
             }
 
             // 从DOM移除
@@ -196,13 +198,31 @@ function initializeApp() {
             populateWebsiteSelect();
         }
     });
+}
 
-    // 为搜索框添加事件监听器
-    document.getElementById('search-box').addEventListener('input', filterUrls);
+function requestNotificationPermission() {
+    if (window.cordova && cordova.plugins && cordova.plugins.notification) {
+        cordova.plugins.notification.local.requestPermission(function(granted) {
+            console.log('通知权限:', granted);
+        });
+    }
+}
+
+function createNotificationChannel() {
+    if (window.cordova && cordova.plugins && cordova.plugins.notification) {
+        cordova.plugins.notification.local.createChannel({
+            id: 'default-channel',
+            name: '默认频道',
+            importance: 4,
+            description: '用于日程提醒的默认通知频道'
+        }, function() {
+            console.log('通知频道已创建');
+        });
+    }
 }
 
 function onDeviceReady() {
-    addLog('应用启动');
+    initializeApp();
 }
 
 
@@ -253,8 +273,6 @@ function addUrl() {
 
     // 更新网站选择列表
     populateWebsiteSelect();
-
-    addLog(`添加网址: ${name} - ${url}`);
 
     // 清空输入框
     document.getElementById('site-name').value = '';
@@ -417,6 +435,7 @@ function saveSchedule() {
     }
 
     const schedule = {
+        id: Date.now(), // 添加唯一ID
         name,
         startTime,
         endTime,
@@ -451,7 +470,6 @@ function saveSchedule() {
     tzSelectedDiv.setAttribute('data-value', 'Asia/Beijing');
 
     hideAddSchedulePanel();
-    addLog(`添加日程: ${name}`);
 }
 
 // 删除日程
@@ -460,8 +478,15 @@ function deleteSchedule(index) {
         const schedules = JSON.parse(localStorage.getItem('schedules') || '[]');
         const deletedSchedule = schedules.splice(index, 1)[0];
         localStorage.setItem('schedules', JSON.stringify(schedules));
+        
+        // 取消相关的提醒通知
+        if (window.cordova && cordova.plugins && cordova.plugins.notification && deletedSchedule.reminderEnabled) {
+            cordova.plugins.notification.local.cancel(deletedSchedule.id, function() {
+                console.log('提醒已取消:', deletedSchedule.id);
+            });
+        }
+        
         loadSchedules();
-        addLog(`删除日程: ${deletedSchedule.name}`);
     }
 }
 
@@ -485,13 +510,34 @@ function scheduleReminder(schedule) {
             }
 
             cordova.plugins.notification.local.schedule({
-                id: Date.now(),
+                id: schedule.id, // 使用日程ID作为通知ID
                 title: '日程提醒',
                 text: reminderText,
                 trigger: { at: reminderTime },
                 sound: schedule.reminderSound ? 'default' : null
             });
         }
+    }
+}
+
+// 重新调度所有未来的日程提醒
+function rescheduleAllReminders() {
+    if (window.cordova && cordova.plugins && cordova.plugins.notification) {
+        const schedules = JSON.parse(localStorage.getItem('schedules') || '[]');
+        const now = new Date();
+        
+        schedules.forEach(schedule => {
+            if (schedule.reminderEnabled) {
+                const startTime = new Date(schedule.startTime);
+                const reminderTime = new Date(startTime);
+                reminderTime.setMinutes(reminderTime.getMinutes() - schedule.reminderMinutes);
+                
+                // 只重新调度未来的提醒
+                if (reminderTime > now) {
+                    scheduleReminder(schedule);
+                }
+            }
+        });
     }
 }
 
