@@ -143,3 +143,28 @@ body.dark .settings-list {
 body.dark .settings-item {
     border-bottom-color: #333;
 }
+
+/* Additional dark theme refinements */
+body.dark .back-button {
+    color: #007bff;
+}
+
+body.dark .back-button:hover {
+    color: #3399ff;
+}
+
+body.dark .item-label {
+    color: #e0e0e0;
+}
+
+body.dark .item-value {
+    color: #b0b0b0;
+}
+
+body.dark .switch .slider {
+    background-color: #555;
+}
+
+body.dark input:checked + .slider {
+    background-color: #007bff;
+}

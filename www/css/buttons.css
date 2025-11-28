@@ -530,3 +530,75 @@ body.dark .close-add-schedule:hover {
         width: 100%;
     }
 }
+
+/* Dark theme for buttons */
+body.dark .delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+body.dark .delete-btn:hover {
+    background-color: #c82333;
+}
+
+body.dark .add-url-button {
+    background-color: #28a745;
+    color: white;
+}
+
+body.dark .add-url-button:hover {
+    background-color: #34ce57;
+}
+
+body.dark .add-url-button:active {
+    background-color: #1e7e34;
+}
+
+body.dark .settings-button:hover {
+    filter: brightness(1.5);
+}
+
+body.dark .settings-button:active {
+    filter: brightness(0.6);
+}
+
+body.dark .schedule-button:hover {
+    filter: brightness(1.5);
+}
+
+body.dark .schedule-button:active {
+    filter: brightness(0.6);
+}
+
+body.dark .clear-button {
+    background-color: #dc3545;
+    color: white;
+}
+
+body.dark .clear-button:hover {
+    background-color: #c82333;
+}
+
+body.dark .submit-schedule {
+    background-color: #28a745;
+    color: white;
+}
+
+body.dark .submit-schedule:hover {
+    background-color: #218838;
+}
+
+body.dark .submit-schedule:active {
+    background-color: #1e7e34;
+}
+
+body.dark .close-schedule,
+body.dark .close-add-schedule {
+    color: #b0b0b0;
+}
+
+body.dark .close-schedule:hover,
+body.dark .close-add-schedule:hover {
+    color: #e0e0e0;
+    background-color: #333;
+}

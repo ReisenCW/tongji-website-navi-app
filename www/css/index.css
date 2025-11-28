@@ -227,3 +227,93 @@ body {
 
 
 
+
+/* Dark theme styles */
+body.dark {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark .header {
+    background-color: #1e1e1e;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+body.dark .subtitle {
+    color: #b0b0b0;
+}
+
+body.dark .search-input input {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+body.dark .search-input input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+body.dark .web-url-displayer {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+}
+
+body.dark .input-group {
+    background-color: #2a2a2a;
+    border-color: #444;
+}
+
+body.dark .input-group input {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+body.dark .input-group input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+body.dark .web-url a {
+    background-color: #007bff;
+    color: white;
+}
+
+body.dark .web-url a:hover {
+    background-color: #3399ff;
+}
+
+body.dark .web-url a:active {
+    background-color: #004080;
+}
+
+body.dark .custom-select .select-selected {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+body.dark .custom-select .select-selected:after {
+    border-color: #e0e0e0 transparent transparent transparent;
+}
+
+body.dark .custom-select .select-selected.select-arrow-active:after {
+    border-color: transparent transparent #e0e0e0 transparent;
+}
+
+body.dark .select-items {
+    background-color: #2a2a2a;
+    border-color: #444;
+}
+
+body.dark .select-items div {
+    color: #e0e0e0;
+}
+
+body.dark .select-items div:hover,
+body.dark .same-as-selected {
+    background-color: #007bff;
+    color: white;
+}
+
